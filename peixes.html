@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peixes - Barraca Paraíso</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="saladas.html">Saladas e Caldos</a></li>
+<li><a href="petiscos.html">Petiscos</a></li>
+<li><a href="refeiçoes.html">Refeições</a></li>
+<li><a href="porçoes.html">Porções</a></li>
+<li><a href="bebidas.html">Bebidas</a></li>
+<li><a href="drinks.html">Drinks</a></li>
+<li><a href="peixes.html">Peixes</a></li>
+</ul>
+</nav>
+<select id="languageSelector">
+<option value="pt">Português</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="zh">中文</option>
+<option value="ja">日本語</option>
+</select>
+</header>
+
+<section class="section">
+<h2 data-translate="Peixes">Peixes</h2>
+<form class="menu-list">
+<label><input type="checkbox" name="peixe" value="Posta de Atum"> Posta de Atum</label>
+<label><input type="checkbox" name="peixe" value="Posta de Meca"> Posta de Meca</label>
+<label><input type="checkbox" name="peixe" value="Peixe Inteiro Serra"> Peixe Inteiro Serra</label>
+<label><input type="checkbox" name="peixe" value="Peixe Inteiro Tilápia"> Peixe Inteiro Tilápia</label>
+<label><input type="checkbox" name="peixe" value="Peixe Inteiro Robalo"> Peixe Inteiro Robalo</label>
+<label><input type="checkbox" name="peixe" value="Peixe Inteiro Cioba"> Peixe Inteiro Cioba</label>
+
+<button type="button" class="reserve-button" onclick="sendWhatsApp();">Reservar Itens</button>
+</form>
+</section>
+
+<footer>
+<p>© 2025 Barraca Paraíso - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+async function enviarPedido() {
+  // Coleta dos itens marcados
+  const itens = [...document.querySelectorAll('input[type="checkbox"]:checked')].map(el => el.value);
+
+  if (itens.length === 0) {
+    alert("Selecione pelo menos um item antes de pedir!");
+    return;
+  }
+
+  // Mensagem enviada para o WhatsApp
+  const mensagem = `Olá! Gostaria de pedir os seguintes itens da Barraca da Branca: ${itens.join(', ')}`;
+  const link = `https://wa.me/5584991694313?text=${encodeURIComponent(mensagem)}`;
+  window.open(link, '_blank');
+
+  // Também envia o pedido automaticamente para a planilha Google
+  const pedido = {
+    cliente: "Cliente do site",
+    itens: itens.join(", "),
+    status: "Pendente"
+  };
+
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycby-fzzVGPCLbUNuIcKLpbh2szQIySVt05NIjHH-NZbzlrNVP2tEWf032BjRlEYLGiM8_g/exec", {
+      method: "POST",
+      body: JSON.stringify(pedido),
+      headers: { "Content-Type": "application/json" }
+    });
+    console.log("✅ Pedido enviado para a planilha com sucesso!");
+  } catch (erro) {
+    console.error("❌ Erro ao enviar pedido para a planilha:", erro);
+  }
+}
+</script>
+
+</script>
+</body>
+</html>

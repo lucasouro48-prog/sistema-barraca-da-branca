@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🍺 Bebidas - Barraca da Branca</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff;color:#000}
+header{background:#100579;color:#fff;padding:15px}
+nav ul{display:flex;justify-content:center;gap:20px;list-style:none;margin:0;padding:0}
+nav a{color:#fff;text-decoration:none;font-weight:bold}
+nav a:hover,nav a.active{text-decoration:underline}
+.section{max-width:900px;margin:40px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.05)}
+.menu-list{list-style:none;padding:0}
+.menu-list li{display:flex;justify-content:space-between;align-items:flex-start;background:#f3f3f3;padding:10px 15px;border-radius:6px;margin-bottom:8px}
+.menu-list input[type=checkbox]{transform:scale(1.2);margin-left:10px;margin-top:6px}
+.reserve-button{background:#100579;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:16px;margin-top:15px}
+.reserve-button:hover{background:#0a045c}
+footer{text-align:center;padding:20px;color:#100579;font-weight:bold}
+small{color:gray}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="saladas.html">Saladas</a></li>
+<li><a href="petiscos.html">Petiscos</a></li>
+<li><a href="refeiçoes.html">Refeições</a></li>
+<li><a href="porçoes.html">Porções</a></li>
+<li><a href="bebidas.html" class="active">Bebidas</a></li>
+<li><a href="drinks.html">Drinks</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="section">
+<h2 style="text-align:center;color:#100579;">🍺 Bebidas - Barraca da Branca</h2>
+
+<h3 style="color:#100579;">🍻 Cervejas 600ml</h3>
+<ul class="menu-list">
+<li><div><strong>Brahma Chopp — R$10,00</strong></div><input type="checkbox" value="Brahma Chopp"></li>
+<li><div><strong>Skol — R$10,00</strong></div><input type="checkbox" value="Skol"></li>
+<li><div><strong>Itaipava — R$10,00</strong></div><input type="checkbox" value="Itaipava"></li>
+<li><div><strong>Devassa — R$12,00</strong></div><input type="checkbox" value="Devassa"></li>
+<li><div><strong>Petra — R$15,00</strong></div><input type="checkbox" value="Petra"></li>
+<li><div><strong>Budweiser — R$18,00</strong></div><input type="checkbox" value="Budweiser"></li>
+<li><div><strong>Heineken — R$22,00</strong></div><input type="checkbox" value="Heineken"></li>
+<li><div><strong>Stella Artois — R$20,00</strong></div><input type="checkbox" value="Stella Artois"></li>
+</ul>
+
+<h3 style="color:#100579;">🍺 Cervejas Long Neck e Outras</h3>
+<ul class="menu-list">
+<li><div><strong>Heineken Long Neck — R$15,00</strong></div><input type="checkbox" value="Heineken Long Neck"></li>
+<li><div><strong>Stella Long Neck — R$15,00</strong></div><input type="checkbox" value="Stella Long Neck"></li>
+<li><div><strong>Cerveja Zero — R$10,00</strong></div><input type="checkbox" value="Cerveja Zero"></li>
+<li><div><strong>Cerveja Lata — R$7,00</strong></div><input type="checkbox" value="Cerveja Lata"></li>
+</ul>
+
+<h3 style="color:#100579;">🥤 Refrigerantes e Sucos</h3>
+<ul class="menu-list">
+<li><div><strong>Refrigerante Lata — R$7,00</strong></div><input type="checkbox" value="Refrigerante Lata"></li>
+<li><div><strong>Refrigerante 1L — R$12,00</strong></div><input type="checkbox" value="Refrigerante 1L"></li>
+<li><div><strong>Suco de Polpa (copo) — R$8,00</strong></div><input type="checkbox" value="Suco de Polpa copo"></li>
+<li><div><strong>Suco de Fruta (copo) — R$10,00</strong></div><input type="checkbox" value="Suco de Fruta copo"></li>
+<li><div><strong>Jarra 1L (polpa) — R$15,00</strong></div><input type="checkbox" value="Jarra 1L polpa"></li>
+<li><div><strong>Jarra 1L (fruta) — R$20,00</strong></div><input type="checkbox" value="Jarra 1L fruta"></li>
+</ul>
+
+<h3 style="color:#100579;">💧 Águas e Coco</h3>
+<ul class="menu-list">
+<li><div><strong>Água mineral — R$5,00</strong></div><input type="checkbox" value="Água mineral"></li>
+<li><div><strong>Água com gás — R$6,00</strong></div><input type="checkbox" value="Água com gás"></li>
+<li><div><strong>Coco verde — R$6,00</strong></div><input type="checkbox" value="Coco verde"></li>
+</ul>
+
+<button class="reserve-button" onclick="enviarPedido()">Pedir Itens</button>
+</section>
+
+<footer>© 2025 Barraca da Branca</footer>
+
+<script>
+async function enviarPedido(){
+ const itens=[...document.querySelectorAll('input[type="checkbox"]:checked')].map(el=>el.value);
+ if(itens.length===0){alert("Selecione pelo menos uma bebida antes de pedir!");return;}
+ const mensagem=`Olá! Gostaria de pedir as seguintes bebidas da Barraca da Branca: ${itens.join(', ')}`;
+ const link=`https://wa.me/5584991694313?text=${encodeURIComponent(mensagem)}`;
+ window.open(link,'_blank');
+ const pedido={cliente:"Cliente do site",itens:itens.join(", "),status:"Pendente"};
+ try{
+   await fetch("https://script.google.com/macros/s/AKfycby-fzzVGPCLbUNuIcKLpbh2szQIySVt05NIjHH-NZbzlrNVP2tEWf032BjRlEYLGiM8_g/exec",
+   {method:"POST",body:JSON.stringify(pedido),headers:{"Content-Type":"application/json"}});
+   console.log("✅ Pedido registrado na planilha!");
+ }catch(erro){console.error("❌ Erro ao enviar pedido:",erro);}
+}
+</script>
+</body>
+</html>

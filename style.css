@@ -1,0 +1,108 @@
+/* Reset e fontes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #6cbfff; /* azul claro */
+  color: #3e01f6;
+  scroll-behavior: smooth;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #fff;
+  border-bottom: 2px solid #1a0b7e;
+  z-index: 1000;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+nav ul li {
+  margin: 0 1rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #3159ea;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #fcfcfc;
+}
+
+.section {
+  padding: 120px 20px 60px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section h2 {
+  color: #1e21af;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 2px solid #22a2e8;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-list li {
+  background: #ffffffcc;
+  margin: 10px 0;
+  padding: 15px;
+  border-left: 5px solid #4924f1;
+  border-radius: 5px;
+}
+
+.reserve-button {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 12px 20px;
+  background-color:#160ac9;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.reserve-button:hover {
+  background-color: #160ac9;
+}
+
+.home {
+  background-image: C\Users\Cinthia7\OneDrive\Desktop\PRJT11\WhatsApp Image 2025-10-29 at 13.21.15.jpeg;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: #1e09ab;
+  padding: 200px 20px;
+}
+
+.presentation h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.presentation p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: auto;
+}

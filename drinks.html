@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🍹 Drinks - Barraca da Branca</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff;color:#000}
+header{background:#100579;color:#fff;padding:15px}
+nav ul{display:flex;justify-content:center;gap:20px;list-style:none;margin:0;padding:0}
+nav a{color:#fff;text-decoration:none;font-weight:bold}
+nav a:hover,nav a.active{text-decoration:underline}
+.section{max-width:900px;margin:40px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.05)}
+.menu-list{list-style:none;padding:0}
+.menu-list li{display:flex;justify-content:space-between;align-items:flex-start;background:#f3f3f3;padding:10px 15px;border-radius:6px;margin-bottom:8px}
+.menu-list input[type=checkbox]{transform:scale(1.2);margin-left:10px;margin-top:6px}
+.reserve-button{background:#100579;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:16px;margin-top:15px}
+.reserve-button:hover{background:#0a045c}
+footer{text-align:center;padding:20px;color:#100579;font-weight:bold}
+small{color:gray}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="saladas.html">Saladas</a></li>
+<li><a href="petiscos.html">Petiscos</a></li>
+<li><a href="refeiçoes.html">Refeições</a></li>
+<li><a href="porçoes.html">Porções</a></li>
+<li><a href="bebidas.html">Bebidas</a></li>
+<li><a href="drinks.html" class="active">Drinks</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="section">
+<h2 style="text-align:center;color:#100579;">🍹 Drinks - Barraca da Branca</h2>
+
+<h3 style="color:#100579;">🍸 Drinks Especiais</h3>
+<ul class="menu-list">
+<li><div><strong>Caipirinha — R$15,00</strong></div><input type="checkbox" value="Caipirinha"></li>
+<li><div><strong>Caipiroska — R$20,00</strong></div><input type="checkbox" value="Caipiroska"></li>
+<li><div><strong>Caipifruta — R$25,00</strong></div><input type="checkbox" value="Caipifruta"></li>
+<li><div><strong>Coquetel com álcool — R$17,00</strong></div><input type="checkbox" value="Coquetel com álcool"></li>
+<li><div><strong>Coquetel sem álcool — R$15,00</strong></div><input type="checkbox" value="Coquetel sem álcool"></li>
+<li><div><strong>Nevada — R$20,00</strong></div><input type="checkbox" value="Nevada"></li>
+<li><div><strong>Ula-Ula — R$30,00</strong></div><input type="checkbox" value="Ula-Ula"></li>
+<li><div><strong>Adicionais — R$5,00</strong></div><input type="checkbox" value="Adicionais"></li>
+</ul>
+
+<h3 style="color:#100579;">🥃 Doses</h3>
+<ul class="menu-list">
+<li><div><strong>Pitu — R$5,00</strong></div><input type="checkbox" value="Pitu"></li>
+<li><div><strong>Caranguejo (Ouro e Prata) — R$5,00</strong></div><input type="checkbox" value="Caranguejo Ouro e Prata"></li>
+<li><div><strong>51 — R$5,00</strong></div><input type="checkbox" value="Cachaça 51"></li>
+<li><div><strong>Vodka Smirnoff — R$10,00</strong></div><input type="checkbox" value="Vodka Smirnoff"></li>
+<li><div><strong>Gin — R$10,00</strong></div><input type="checkbox" value="Gin"></li>
+<li><div><strong>Martini — R$10,00</strong></div><input type="checkbox" value="Martini"></li>
+<li><div><strong>Campari — R$10,00</strong></div><input type="checkbox" value="Campari"></li>
+</ul>
+
+<button class="reserve-button" onclick="enviarPedido()">Pedir Itens</button>
+</section>
+
+<footer>© 2025 Barraca da Branca</footer>
+
+<script>
+async function enviarPedido(){
+ const itens=[...document.querySelectorAll('input[type="checkbox"]:checked')].map(el=>el.value);
+ if(itens.length===0){alert("Selecione pelo menos um drink antes de pedir!");return;}
+ const mensagem=`Olá! Gostaria de pedir os seguintes drinks da Barraca da Branca: ${itens.join(', ')}`;
+ const link=`https://wa.me/5584991694313?text=${encodeURIComponent(mensagem)}`;
+ window.open(link,'_blank');
+ const pedido={cliente:"Cliente do site",itens:itens.join(", "),status:"Pendente"};
+ try{
+   await fetch("https://script.google.com/macros/s/AKfycby-fzzVGPCLbUNuIcKLpbh2szQIySVt05NIjHH-NZbzlrNVP2tEWf032BjRlEYLGiM8_g/exec",
+   {method:"POST",body:JSON.stringify(pedido),headers:{"Content-Type":"application/json"}});
+   console.log("✅ Pedido registrado na planilha!");
+ }catch(erro){console.error("❌ Erro ao enviar pedido:",erro);}
+}
+</script>
+</body>
+</html>
